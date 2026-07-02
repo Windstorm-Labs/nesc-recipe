@@ -7,7 +7,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![Track: Entropic Bounds](https://img.shields.io/badge/Track-2_·_Entropic_Bounds-8b5cf6)](https://windstorminstitute.org/#track2)
 
-> **Track 2 of the Windstorm Institute — Entropic Bounds in Analog Systems.** Companion code to the paper's §5 lattice verification of the Casini–BW inequality and the boost-generator BW identification (0.087% mean accuracy, Table 3).
+> **Track 2 of the Windstorm Institute — Entropic Bounds in Analog Systems.** The scripts shipped here are the Paper 13 modular-Hamiltonian (Δ*K*) lattice machinery (two-mass and single-mass-in-A protocols), provided for the cross-dimensional comparison context referenced in §4.3. They do **not** by themselves reproduce Paper 15's Tables 1–4 (which require the wavepacket / *T*<sup>00</sup> / boost-moment / Δ*S*<sub>EE</sub>-vs-bound drivers, not included here).
 
 ---
 
@@ -21,13 +21,15 @@
 
 ```
 experiments/
-├── lattice_1d_modular.py    Canonical 1+1D modular-Hamiltonian lattice
-│                            computation. Reproduces Table 3 BW identification
-│                            at 0.087% mean accuracy across 10 parameter
-│                            combinations.
-└── lattice_3d_modular.py    Canonical 3+1D companion, providing the
-                             cross-dimensional comparison context referenced
-                             in §4.3 of the paper.
+├── lattice_1d_modular.py    Paper 13 1+1D modular-Hamiltonian (ΔK) library.
+│                            Defines run_two_mass and run_single_mass_in_A
+│                            (import them; the file has no CLI __main__).
+│                            Computes ΔK vs 2π·m·d1 and relative-entropy
+│                            positivity; it does NOT reproduce Paper 15's
+│                            Tables 1–4.
+└── lattice_3d_modular.py    Paper 13 3+1D GPU ΔK scan, provided for the
+                             cross-dimensional comparison context of §4.3.
+                             Not used to generate any Paper 15 table.
 ```
 
 ## Quick start
@@ -38,22 +40,21 @@ cd nesc-recipe
 python -m venv .venv && source .venv/bin/activate
 pip install numpy scipy matplotlib
 
-# 1+1D — reproduces Table 3 BW identification (~0.087% mean accuracy)
-python experiments/lattice_1d_modular.py
+# 1+1D ΔK library (Paper 13 methodology) — no CLI driver; import the functions:
+#   python -c "from experiments.lattice_1d_modular import run_single_mass_in_A; print(run_single_mass_in_A(200,40,1.0))"
 
-# 3+1D — companion run for cross-dimensional comparison
+# 3+1D companion ΔK scan (Paper 13; cross-dimensional context)
 python experiments/lattice_3d_modular.py
 ```
 
-Both scripts are self-contained: they construct the free scalar Hamiltonian on a 1+1D or 3+1D lattice, compute the bipartition entanglement entropy via correlator-matrix eigenvalue methods, and verify the **Casini–BW inequality** Δ*S*<sub>A</sub> ≤ Δ⟨*K*<sub>A</sub>⟩ across the parameter space.
+Both scripts construct the free scalar Hamiltonian on a 1+1D or 3+1D lattice and compute the change in the Williamson modular-Hamiltonian expectation Δ⟨*K*<sub>A</sub>⟩ against the Bisognano–Wichmann asymptote 2π·*m*·*d*<sub>1</sub>, with relative-entropy-positivity (V1) and modal-vs-original (V2) validations. This is the Paper 13 Δ*K* machinery; the Δ*S*<sub>EE</sub>-vs-bound, boost-moment, and Compton-wavepacket computations behind Paper 15's Tables 1–4 are **not** in these scripts.
 
-## What the lattice runs verify
+## What these scripts actually compute
 
-- **Boost-generator BW identification at lattice-discretization precision** (~0.1%). The modular Hamiltonian *K*<sub>A</sub> of the half-space reduced state equals 2π ∫ *x*¹ *T*<sup>00</sup>(*x*) *dx* up to lattice artifacts.
-- **Casini–BW inequality verified within max 5.4% saturation** at the Compton scale, across mass-perturbation and Compton-wavepacket protocols.
-- **Moment-positivity assumption** empirically validated at 0.98–0.999 across the parameter space.
+- **Δ*K* (lattice modular Hamiltonian) vs the BW asymptote 2π·*m*·*d*<sub>1</sub>.** In the small-*d*<sub>1</sub> window the ratio is only ≈ 0.02–0.05 (the partial-survival prefactor of order 1/30 documented in [Paper 13](https://github.com/Windstorm-Labs/lattice-qft-test)); the lattice modular Hamiltonian does **not** reproduce the boost generator. Paper 15's Table 3 is a separate *boost-generator moment-concentration* check (Step 3), not this comparison, and is not produced by these scripts.
+- The Compton-wavepacket Δ*S*<sub>EE</sub>-vs-bound results (Table 1, max 5.4% saturation) and the moment-positivity table (0.98–0.999) require additional drivers not shipped in this repo.
 
-The lattice work is the **empirical anchor** for §4–§5 of the paper. Theorem 1 (the cross-regime observation that the same recipe |*U*|/*T* produces the Bekenstein form in all three regimes) is conditional on (a) BW, (b) Casini, (c) moment-positivity — all three are verified or validated at lattice precision.
+Theorem 1 (the Escrow form of the Casini–BW inequality on Δ*S*<sub>EE</sub>, §4.2 of the paper) is conditional on (a) the Bisognano–Wichmann theorem, (b) Casini's bound, and (c) the moment-positivity assumption. Of these, only the moment-positivity assumption and the boost-generator moment concentration are checked on the lattice; the BW identification of the modular Hamiltonian with the boost generator is **not** reproduced by the lattice at these sizes and is taken from the continuum theorem.
 
 ## Hardware
 
