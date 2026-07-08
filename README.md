@@ -2,7 +2,7 @@
 
 **The 𝒩_esc Recipe: A Cross-Regime Observation of Bekenstein-Bound Saturation from the Static Escrow Construction |*U*|/*T***
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20145106-blue)](https://doi.org/10.5281/zenodo.20145106)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20145105-blue)](https://doi.org/10.5281/zenodo.20145105)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-green)](https://opensource.org/licenses/MIT)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![Track: Entropic Bounds](https://img.shields.io/badge/Track-2_·_Entropic_Bounds-8b5cf6)](https://windstorminstitute.org/#track2)
@@ -15,7 +15,7 @@
 
 - **[Windstorm-Institute/nesc-recipe](https://github.com/Windstorm-Institute/nesc-recipe)** — paper PDF, LaTeX source, article HTML
 - **Website article:** [windstorminstitute.org/articles/nesc-recipe.html](https://windstorminstitute.org/articles/nesc-recipe.html)
-- **Zenodo:** [10.5281/zenodo.20145106](https://doi.org/10.5281/zenodo.20145106)
+- **Zenodo:** [10.5281/zenodo.20145105](https://doi.org/10.5281/zenodo.20145105)
 
 ## Contents
 
@@ -76,13 +76,13 @@ Each repo ships the canonical scripts directly so reproduction doesn't require n
 
 | # | Paper | DOI | Labs mirror |
 |---|---|---|---|
-| 10 | [Phonon Extraction Bound (BEC Analog Gravity)](https://github.com/Windstorm-Institute/phonon-extraction-bound) | [10.5281/zenodo.20014391](https://doi.org/10.5281/zenodo.20014391) | [Labs](https://github.com/Windstorm-Labs/phonon-extraction-bound) |
-| 11 | [Gravitational Entropy Escrow](https://github.com/Windstorm-Institute/gravitational-entropy-escrow) *(framework paper)* | [10.5281/zenodo.20032023](https://doi.org/10.5281/zenodo.20032023) | [Labs](https://github.com/Windstorm-Labs/gravitational-entropy-escrow) |
-| 12 | [C8 Clarification Note](https://github.com/Windstorm-Institute/c8-clarification-note) | [10.5281/zenodo.20041992](https://doi.org/10.5281/zenodo.20041992) | [Labs](https://github.com/Windstorm-Labs/c8-clarification-note) |
-| 13 | [Lattice QFT Test of the Static Escrow Postulate](https://github.com/Windstorm-Institute/lattice-qft-test) | [10.5281/zenodo.20057538](https://doi.org/10.5281/zenodo.20057538) | [Labs](https://github.com/Windstorm-Labs/lattice-qft-test) |
-| 14 | [Spacetime as Escrow Bookkeeping](https://github.com/Windstorm-Institute/escrow-spacetime) | [10.5281/zenodo.20126091](https://doi.org/10.5281/zenodo.20126091) | [Labs](https://github.com/Windstorm-Labs/escrow-spacetime) |
-| 15 | [The 𝒩<sub>esc</sub> Recipe](https://github.com/Windstorm-Institute/nesc-recipe) *(this paper)* | [10.5281/zenodo.20145106](https://doi.org/10.5281/zenodo.20145106) | [Labs](https://github.com/Windstorm-Labs/nesc-recipe) |
-| 16 | [The Compton Corollary](https://github.com/Windstorm-Institute/compton-corollary) | [10.5281/zenodo.20163451](https://doi.org/10.5281/zenodo.20163451) | [Labs](https://github.com/Windstorm-Labs/compton-corollary) |
+| 10 | [Phonon Extraction Bound (BEC Analog Gravity)](https://github.com/Windstorm-Institute/phonon-extraction-bound) | [10.5281/zenodo.20014390](https://doi.org/10.5281/zenodo.20014390) | [Labs](https://github.com/Windstorm-Labs/phonon-extraction-bound) |
+| 11 | [Gravitational Entropy Escrow](https://github.com/Windstorm-Institute/gravitational-entropy-escrow) *(framework paper)* | [10.5281/zenodo.20031931](https://doi.org/10.5281/zenodo.20031931) | [Labs](https://github.com/Windstorm-Labs/gravitational-entropy-escrow) |
+| 12 | [C8 Clarification Note](https://github.com/Windstorm-Institute/c8-clarification-note) | [10.5281/zenodo.20041991](https://doi.org/10.5281/zenodo.20041991) | [Labs](https://github.com/Windstorm-Labs/c8-clarification-note) |
+| 13 | [Lattice QFT Test of the Static Escrow Postulate](https://github.com/Windstorm-Institute/lattice-qft-test) | [10.5281/zenodo.20057537](https://doi.org/10.5281/zenodo.20057537) | [Labs](https://github.com/Windstorm-Labs/lattice-qft-test) |
+| 14 | [Spacetime as Escrow Bookkeeping](https://github.com/Windstorm-Institute/escrow-spacetime) | [10.5281/zenodo.20126090](https://doi.org/10.5281/zenodo.20126090) | [Labs](https://github.com/Windstorm-Labs/escrow-spacetime) |
+| 15 | [The 𝒩<sub>esc</sub> Recipe](https://github.com/Windstorm-Institute/nesc-recipe) *(this paper)* | [10.5281/zenodo.20145105](https://doi.org/10.5281/zenodo.20145105) | [Labs](https://github.com/Windstorm-Labs/nesc-recipe) |
+| 16 | [The Compton Corollary](https://github.com/Windstorm-Institute/compton-corollary) | [10.5281/zenodo.20163450](https://doi.org/10.5281/zenodo.20163450) | [Labs](https://github.com/Windstorm-Labs/compton-corollary) |
 
 ---
 
