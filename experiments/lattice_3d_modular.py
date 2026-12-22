@@ -296,18 +296,18 @@ def run_one_point(N, L, m, device='cuda', verbose=True):
     # depends on the convention used for the constant offset of K. We check
     # the simpler invariant:
     #
-    #   tr(Q · M_φ_vac) + tr(P · M_π_vac)
+    #   (1/2) tr(Q · M_φ_vac) + (1/2) tr(P · M_π_vac)
     #     should equal
     #   (using V_active and the diagonalization property of M_φ^(1/2) M_π M_φ^(1/2))
-    #   2 * Σ_k ε_k * ν_k
+    #   Σ_k ε_k * ν_k
     #
     # because Q M_φ_vac = M_φ^(-1/2) V diag(εν) V^T M_φ^(-1/2) M_φ
     #                   = M_φ^(-1/2) V diag(εν) V^T M_φ^(1/2)
     #   and tr(...) = Σ_k ε_k ν_k since V^T M_φ^(1/2) M_φ^(-1/2) V = I_active when
-    #   restricted to the active subspace.
+    #   restricted to the active subspace; tr(P M_π_vac) gives the same sum.
     #
     # This is the formula we cross-check below.
-    K_vac_modal = 2.0 * (eps * nu).sum().item()  # via active-mode sum
+    K_vac_modal = (eps * nu).sum().item()  # via active-mode sum
     K_vac_orig = expectation_K_quad(Q, P, M_phi_vac_A, M_pi_vac_A)  # via original basis
     cross_check_diff = abs(K_vac_modal - K_vac_orig)
     cross_check_rel = cross_check_diff / max(abs(K_vac_orig), 1e-12)

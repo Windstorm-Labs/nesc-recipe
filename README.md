@@ -42,7 +42,7 @@ experiments/
 git clone https://github.com/Windstorm-Labs/nesc-recipe
 cd nesc-recipe
 python -m venv .venv && source .venv/bin/activate
-pip install numpy scipy matplotlib
+pip install numpy scipy matplotlib torch   # torch is only for the 3+1D scan
 
 # Paper 15, Tables 1, 2 and 4 (or name one: paper15_tables.py 1)
 python experiments/paper15_tables.py
