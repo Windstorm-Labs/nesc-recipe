@@ -7,7 +7,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![Track: Entropic Bounds](https://img.shields.io/badge/Track-2_·_Entropic_Bounds-8b5cf6)](https://windstorminstitute.org/#track2)
 
-> **Track 2 of the Windstorm Institute — Entropic Bounds in Analog Systems.** The scripts shipped here are the Paper 13 modular-Hamiltonian (Δ*K*) lattice machinery (two-mass and single-mass-in-A protocols), provided for the cross-dimensional comparison context referenced in §4.3. They do **not** by themselves reproduce Paper 15's Tables 1–4 (which require the wavepacket / *T*<sup>00</sup> / boost-moment / Δ*S*<sub>EE</sub>-vs-bound drivers, not included here).
+> **Track 2 of the Windstorm Institute — Entropic Bounds in Analog Systems.** `paper15_tables.py` reproduces Paper 15's Tables 1, 2 and 4. The other two scripts are the Paper 13 modular-Hamiltonian (Δ*K*) lattice machinery (two-mass and single-mass-in-A protocols), provided for the cross-dimensional comparison context referenced in §4.3; they do **not** reproduce Paper 15's tables. The driver for Table 3 is not included here.
 
 ---
 
@@ -21,6 +21,10 @@
 
 ```
 experiments/
+├── paper15_tables.py        Reproduces Paper 15's Tables 1, 2 and 4 (§4.3) to
+│                            within one unit in the last printed digit. Written
+│                            after the paper from §4.3 and Appendix A. Table 3
+│                            is not covered. CPU only, numpy + scipy.
 ├── lattice_1d_modular.py    Paper 13 1+1D modular-Hamiltonian (ΔK) library.
 │                            Defines run_two_mass and run_single_mass_in_A
 │                            (import them; the file has no CLI __main__).
@@ -40,6 +44,9 @@ cd nesc-recipe
 python -m venv .venv && source .venv/bin/activate
 pip install numpy scipy matplotlib
 
+# Paper 15, Tables 1, 2 and 4 (or name one: paper15_tables.py 1)
+python experiments/paper15_tables.py
+
 # 1+1D ΔK library (Paper 13 methodology) — no CLI driver; import the functions:
 #   python -c "from experiments.lattice_1d_modular import run_single_mass_in_A; print(run_single_mass_in_A(200,40,1.0))"
 
@@ -47,12 +54,12 @@ pip install numpy scipy matplotlib
 python experiments/lattice_3d_modular.py
 ```
 
-Both scripts construct the free scalar Hamiltonian on a 1+1D or 3+1D lattice and compute the change in the Williamson modular-Hamiltonian expectation Δ⟨*K*<sub>A</sub>⟩ against the Bisognano–Wichmann asymptote 2π·*m*·*d*<sub>1</sub>, with relative-entropy-positivity (V1) and modal-vs-original (V2) validations. This is the Paper 13 Δ*K* machinery; the Δ*S*<sub>EE</sub>-vs-bound, boost-moment, and Compton-wavepacket computations behind Paper 15's Tables 1–4 are **not** in these scripts.
+The two `lattice_*_modular.py` scripts construct the free scalar Hamiltonian on a 1+1D or 3+1D lattice and compute the change in the Williamson modular-Hamiltonian expectation Δ⟨*K*<sub>A</sub>⟩ against the Bisognano–Wichmann asymptote 2π·*m*·*d*<sub>1</sub>, with relative-entropy-positivity (V1) and modal-vs-original (V2) validations. This is the Paper 13 Δ*K* machinery; the Δ*S*<sub>EE</sub>-vs-bound, boost-moment, and Compton-wavepacket computations behind Paper 15's Tables 1–4 are **not** in these two scripts; Tables 1, 2 and 4 are in `paper15_tables.py`.
 
 ## What these scripts actually compute
 
 - **Δ*K* (lattice modular Hamiltonian) vs the BW asymptote 2π·*m*·*d*<sub>1</sub>.** In the small-*d*<sub>1</sub> window the ratio is only ≈ 0.02–0.05 (the partial-survival prefactor of order 1/30 documented in [Paper 13](https://github.com/Windstorm-Labs/lattice-qft-test)); the lattice modular Hamiltonian does **not** reproduce the boost generator. Paper 15's Table 3 is a separate *boost-generator moment-concentration* check (Step 3), not this comparison, and is not produced by these scripts.
-- The Compton-wavepacket Δ*S*<sub>EE</sub>-vs-bound results (Table 1, max 5.4% saturation) and the moment-positivity table (0.98–0.999) require additional drivers not shipped in this repo.
+- `paper15_tables.py` computes the Compton-wavepacket Δ*S*<sub>EE</sub>-vs-bound results (Table 1, max 5.4% saturation), the mass-perturbation results (Table 2) and the moment-positivity table (Table 4, 0.98–0.999). The driver for Table 3 is not shipped in this repo.
 
 Theorem 1 (the Escrow form of the Casini–BW inequality on Δ*S*<sub>EE</sub>, §4.2 of the paper) is conditional on (a) the Bisognano–Wichmann theorem, (b) Casini's bound, and (c) the moment-positivity assumption. Of these, only the moment-positivity assumption and the boost-generator moment concentration are checked on the lattice; the BW identification of the modular Hamiltonian with the boost generator is **not** reproduced by the lattice at these sizes and is taken from the continuum theorem.
 
