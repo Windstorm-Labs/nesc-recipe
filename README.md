@@ -13,7 +13,7 @@
 
 ## Published paper
 
-- **[Windstorm-Institute/nesc-recipe](https://github.com/Windstorm-Institute/nesc-recipe)** — paper PDF, LaTeX source, article HTML
+- **[Windstorm-Institute/nesc-recipe](https://github.com/Windstorm-Institute/nesc-recipe)** — paper PDF, LaTeX source
 - **Website article:** [windstorminstitute.org/articles/nesc-recipe.html](https://windstorminstitute.org/articles/nesc-recipe.html)
 - **Zenodo:** [10.5281/zenodo.20145105](https://doi.org/10.5281/zenodo.20145105)
 
